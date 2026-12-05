@@ -9,10 +9,11 @@ import {
 import AddRoundedIcon from "@mui/icons-material/AddRounded";
 import AutoAwesomeRoundedIcon from "@mui/icons-material/AutoAwesomeRounded";
 import CircleRoundedIcon from "@mui/icons-material/CircleRounded";
+import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
 import TaskAltRoundedIcon from "@mui/icons-material/TaskAltRounded";
 import { alpha } from "@mui/material/styles";
 
-function Navbar({ onAddTask }) {
+function Navbar({ onAddTask, onOpenAssistant, onOpenDocuments }) {
   const primary = "#5746E8";
 
   return (
@@ -123,6 +124,27 @@ function Navbar({ onAddTask }) {
 
         <Box sx={{ flexGrow: 1 }} />
 
+        {/* Document Q&A */}
+        <Chip
+          icon={<DescriptionOutlinedIcon sx={{ fontSize: "16px !important" }} />}
+          label="Documents"
+          size="small"
+          clickable
+          onClick={onOpenDocuments}
+          aria-label="Open documents"
+          sx={{
+            height: 32,
+            borderRadius: "9px",
+            color: "#5B4BDA",
+            background: "#F2F0FF",
+            border: "1px solid #E5E0FF",
+            fontWeight: 700,
+            fontSize: 12,
+            "&:hover": { background: "#E7E3FF" },
+            "& .MuiChip-icon": { color: "#6C5CE7", ml: 1 },
+          }}
+        />
+
         {/* AI status */}
         <Chip
           icon={
@@ -130,10 +152,15 @@ function Navbar({ onAddTask }) {
               sx={{ fontSize: "16px !important" }}
             />
           }
-          label="AI Workspace"
+          label="Ask AI"
           size="small"
+          clickable
+          onClick={onOpenAssistant}
+          aria-label="Open AI assistant"
           sx={{
-            display: { xs: "none", sm: "flex" },
+            display: "flex",
+            cursor: "pointer",
+            "&:hover": { background: "#E7E3FF" },
             height: 32,
             borderRadius: "9px",
             color: "#5B4BDA",

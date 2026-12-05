@@ -8,6 +8,8 @@ import DashboardStats from "./components/DashboardStats";
 import TaskFilters from "./components/TaskFilters";
 import TaskList from "./components/TaskList";
 import TaskFormDialog from "./components/TaskFormDialog";
+import AiAssistant from "./components/AiAssistant";
+import DocumentsPanel from "./components/DocumentsPanel";
 
 import { createTask, updateTask, deleteTask } from "./api/tasks";
 
@@ -32,6 +34,9 @@ function App() {
 
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("All");
+
+  const [assistantOpen, setAssistantOpen] = useState(false);
+  const [documentsOpen, setDocumentsOpen] = useState(false);
 
   // Fetch tasks from FastAPI
 
@@ -246,7 +251,11 @@ function App() {
 
   return (
     <Box sx={{ minHeight: "100vh", bgcolor: "#F5F7FB" }}>
-      <Navbar onAddTask={handleAddTask} />
+      <Navbar
+        onAddTask={handleAddTask}
+        onOpenAssistant={() => setAssistantOpen(true)}
+        onOpenDocuments={() => setDocumentsOpen(true)}
+      />
 
       <Container maxWidth="lg" sx={{ py: 4 }}>
         <Stack spacing={1}>
@@ -317,6 +326,25 @@ function App() {
         onClose={handleCloseDialog}
         onChange={handleFormChange}
         onSubmit={handleSubmit}
+      />
+
+      <AiAssistant
+        open={assistantOpen}
+        onClose={() => setAssistantOpen(false)}
+        tasks={tasks}
+        onTaskClick={(task) => {
+          setAssistantOpen(false);
+          handleEditTask(task);
+        }}
+      />
+
+      <DocumentsPanel
+        open={documentsOpen}
+        onClose={() => setDocumentsOpen(false)}
+        onOpenAssistant={() => {
+          setDocumentsOpen(false);
+          setAssistantOpen(true);
+        }}
       />
     </Box>
   );
